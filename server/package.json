@@ -1,0 +1,21 @@
+{
+  "name": "chorbazaar-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "reset": "rm -f data/db.json && echo 'JSON database reset; it will be re-seeded on next start.'"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.12.0"
+  }
+}

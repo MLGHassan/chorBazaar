@@ -1,0 +1,19 @@
+# render blueprint - runs the api and serves the react build from one service
+# needs MONGO_URI set in the dashboard (atlas)
+services:
+  - type: web
+    name: chorbazaar
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix server && npm install --prefix client && npm run build --prefix client
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false   # paste your Atlas connection string in the dashboard
+      - key: CLIENT_ORIGIN
+        sync: false   # e.g. https://chorbazaar.vercel.app if the frontend is on Vercel
