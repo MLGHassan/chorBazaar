@@ -1,3 +1,4 @@
+import { PHOTOS } from './seedImages.js';
 import { renderCustomSvg, renderSwatchPhoto, svgDataUrl } from './customizer.js';
 
 // sample data, all accounts use the password fairy123
@@ -38,6 +39,11 @@ export async function seed(db, crypto) {
     shopName: 'Little Lantern Art',
     story: 'Watercolour postcards, painted trinket boxes and tiny framed worlds. I paint the cities we love in softer colours than real life.',
   });
+  await user('u_noor', {
+    name: 'Noor Fatima', email: 'noor@chorbazaar.pk', role: 'seller', hue: 190, location: 'Karachi',
+    shopName: 'Loopy Lagoon',
+    story: 'Sea creatures in the squishiest velvet yarn. I started making octopuses for my little brother and now I can\'t stop. Every one gets a name before it leaves home.',
+  });
 
   const products = [
     ['p1', 'u_ummi', 'Lavender Bunny Amigurumi', 'Crochet', 2400, 3, 5, 'A floppy-eared bunny in lavender cotton yarn with a tiny embroidered heart. About 22 cm tall, stuffed with hypoallergenic fibre. Safe eyes, perfect for babies.'],
@@ -54,6 +60,14 @@ export async function seed(db, crypto) {
     ['p12', 'u_hamza', 'Painted Trinket Box', 'Decor', 1400, 7, 5, 'A small wooden box hand-painted with clouds and stars. Keeps rings and secrets safe.'],
     ['p13', 'u_hamza', 'Custom Pet Portrait', 'Art', 4500, 20, 10, 'Send a photo of your pet and I will paint them as a tiny storybook character. A5, watercolour.'],
     ['p14', 'u_ummi', 'Pastel Granny-Square Cardigan', 'Clothing', 9500, 1, 21, 'A cropped cardigan made of patchwork granny squares in butter, lilac and mint. Made to your measurements.'],
+    ['p15', 'u_ummi', 'Grey Slouchy Pom-Pom Beanie', 'Clothing', 3400, 4, 6, 'A slouchy textured beanie in soft grey acrylic with a ribbed brim and a faux-fur pom-pom. One size fits most adults.', 'beanie'],
+    ['p16', 'u_ummi', 'Newborn Gift Set', 'Crochet', 5200, 3, 10, 'Chunky booties, three knot hats and a set of flower coasters with a little basket. Pick the colours in the order note.', 'babyset'],
+    ['p17', 'u_sana', 'Mandrake Plant Pals (set of 3)', 'Decor', 2600, 6, 7, 'Three tiny potted plants that pop out of their pots, with sleepy faces under the leaves. No watering needed.', 'plants'],
+    ['p18', 'u_ummi', 'Honey Bear with Heart', 'Crochet', 4200, 2, 9, 'A 25 cm bear in caramel cotton holding a little pink heart. Comes with a crochet flower of your choice.', 'bear'],
+    ['p19', 'u_ummi', 'Pink Surprise Bundle', 'Crochet', 6500, 2, 12, 'Everything pink in one box: a bunny, a frog, a bee, a strawberry keychain, a scrunchie and a small tote. Great as a birthday gift.', 'bundle'],
+    ['p20', 'u_noor', 'Curly Jellyfish Buddy', 'Crochet', 2800, 5, 5, 'A soft jellyfish with curly tentacles, about 30 cm long. Babies love grabbing the curls. Safety eyes.', 'jellyfish'],
+    ['p21', 'u_noor', 'Chunky Velvet Octopus', 'Crochet', 1500, 20, 2, 'A squishy palm-sized octopus in velvet yarn. Pink, orange, blue, lilac or grey. Tell us your colour in the order note.', 'octopus'],
+    ['p22', 'u_noor', 'Berry Pie Sea Turtle', 'Crochet', 3900, 3, 8, 'A sea turtle with a blueberry pie shell, lattice and all. About 28 cm from flipper to flipper.', 'turtle'],
   ];
   const ALL = ['lilac', 'rose', 'mint', 'butter', 'sky', 'peach', 'cream', 'sage', 'coral', 'cocoa', 'dove', 'plum'];
   const custom = (template, extraCost, beadStyles = []) => ({ enabled: true, template, swatches: ALL, beadStyles, extraCost });
@@ -63,8 +77,8 @@ export async function seed(db, crypto) {
     p5: custom('earrings', 200, ['pearl', 'crystal', 'glass']), p6: custom('necklace', 350, BEADS), p7: custom('bracelet', 0, BEADS),
   };
   let i = 0;
-  for (const [id, sellerId, title, category, price, stock, leadDays, description] of products) {
-    await db.insert('products', { id, sellerId, title, category, price, stock, leadDays, description, images: [], customizer: CUSTOM[id] || null, createdAt: t - (30 - i++) * D });
+  for (const [id, sellerId, title, category, price, stock, leadDays, description, photo] of products) {
+    await db.insert('products', { id, sellerId, title, category, price, stock, leadDays, description, images: photo ? [PHOTOS[photo]] : [], customizer: CUSTOM[id] || null, createdAt: t - (30 - i++) * D });
   }
 
   await db.insert('orders', {

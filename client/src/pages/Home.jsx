@@ -17,7 +17,7 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow">✦ handmade in Pakistan ✦</span>
+            <span className="eyebrow">Handmade in Pakistan</span>
             <h1>Little things, made by hand, <em>wished</em> into being.</h1>
             <p className="lead">Shop crochet, jewellery, candles and tiny treasures from independent makers. Can't find it? Drop a wish in the well and let makers bid to create it just for you.</p>
             <div className="row gap">
@@ -25,11 +25,14 @@ export default function Home() {
               <Link to="/wishes/new" className="btn btn-ghost">🪄 Make a wish</Link>
             </div>
           </div>
-          <div className="hero-art" aria-hidden>
-            <div className="float-card f1"><ProductArt category="Crochet" seed="hero1" /></div>
-            <div className="float-card f2"><ProductArt category="Candles" seed="hero2" /></div>
-            <div className="float-card f3"><ProductArt category="Jewelry" seed="hero3" /></div>
-            <div className="moon" />
+          <div className="hero-art">
+            {(data?.products.filter((p) => p.images?.[0]).slice(0, 3) || []).map((p, i) => (
+              <Link key={p.id} to={`/product/${p.id}`} className={`float-card f${i + 1}`}>
+                <img src={p.images[0]} alt={p.title} />
+                <span>{p.title}</span>
+              </Link>
+            ))}
+            {!data && <div className="float-card f1"><ProductArt category="Crochet" seed="hero1" /></div>}
           </div>
         </div>
       </section>

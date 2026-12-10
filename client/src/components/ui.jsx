@@ -121,7 +121,7 @@ export function ProductCard({ p }) {
       <div className="product-card-media">
         <Thumb image={p.images?.[0]} category={p.category} seed={p.id} />
         {p.stock === 0 && <span className="ribbon">Sold out</span>}
-        <span className="chip chip-soft lead">✦ made in {p.leadDays || 1} day{p.leadDays === 1 ? '' : 's'}</span>
+        <span className="chip chip-soft lead">Made in {p.leadDays || 1} day{p.leadDays === 1 ? '' : 's'}</span>
       </div>
       <div className="product-card-body">
         <div className="muted small">{p.seller?.shopName}</div>
@@ -193,11 +193,3 @@ export function Field({ label, hint, children, group = false }) {
     </Tag>
   );
 }
-
-export const Sparkles = () => (
-  <div className="sparkles" aria-hidden>
-    {Array.from({ length: 18 }).map((_, i) => (
-      <span key={i} style={{ left: `${(i * 53) % 100}%`, top: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * 0.9}s`, fontSize: `${8 + (i % 4) * 4}px` }}>✦</span>
-    ))}
-  </div>
-);

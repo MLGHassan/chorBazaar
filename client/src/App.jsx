@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Providers, useAuth } from './lib/store';
 import { DemoBar, Footer, Navbar } from './components/Layout';
-import { Loading, Sparkles } from './components/ui';
+import { Loading } from './components/ui';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import Product from './pages/Product';
@@ -34,7 +34,6 @@ export default function App() {
     <Providers>
       <HashRouter>
         <ScrollTop />
-        <Sparkles />
         <DemoBar />
         <Navbar />
         <main className="main">

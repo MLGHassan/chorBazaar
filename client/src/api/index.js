@@ -68,7 +68,7 @@ const httpApi = {
 
 // demo mode
 function makeDemoApi() {
-  const KEY = 'chorbazaar.demo.v2';
+  const KEY = 'chorbazaar.demo.v3';
   let initial = {};
   try { initial = JSON.parse(storage.get(KEY) || '{}'); } catch { initial = {}; }
   const db = createMemoryDb(initial, (data) => storage.set(KEY, JSON.stringify(data)));
